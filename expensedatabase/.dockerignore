@@ -1,0 +1,7 @@
+target/
+.git/
+.env
+**/*credentials*.json
+**/*service-account*.json
+**/*.xlsx
+**/*.xls

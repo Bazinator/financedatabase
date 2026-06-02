@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: expense-reporting
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/expenses}
+    username: ${SPRING_DATASOURCE_USERNAME:expenses}
+    password: ${SPRING_DATASOURCE_PASSWORD:expenses}
+  flyway:
+    enabled: true
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:true}
+server:
+  port: ${PORT:8080}
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health
+app:
+  time-zone: ${APP_TIME_ZONE:America/Vancouver}
+  bearer-token: ${APP_BEARER_TOKEN:}
+  spreadsheet-id: ${GOOGLE_SPREADSHEET_ID:}
+  sheet-name: ${GOOGLE_SHEET_NAME:Sheet6}
+  google-service-account-json-base64: ${GOOGLE_SERVICE_ACCOUNT_JSON_BASE64:}
+  report-recipient: ${REPORT_RECIPIENT:}
+  report-from: ${REPORT_FROM:${SMTP_USERNAME:}}
